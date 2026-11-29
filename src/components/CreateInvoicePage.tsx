@@ -3,6 +3,7 @@ import { addDays, format, parseISO } from 'date-fns';
 import { FileSpreadsheet, Search, MapPin, ChevronDown, FileText } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { generateClientInvoicePDF } from '../lib/pdfExport';
+import { defaultJobCode, formatInvoiceLabel, normalizeJobCode } from '../lib/invoiceLabel';
 
 interface TimeEntry {
   id: string;
@@ -74,6 +75,7 @@ interface SavedInvoice {
   payment_status: 'unpaid' | 'partial' | 'paid';
   status: 'draft' | 'finalized' | 'void';
   created_at: string;
+  job_seq: number | null;
 }
 
 interface LocationSummary {
@@ -151,11 +153,44 @@ export function CreateInvoicePage() {
   const [isVaultLoading, setIsVaultLoading] = useState(false);
   const [isSavingPayment, setIsSavingPayment] = useState(false);
   const [isDeletingInvoice, setIsDeletingInvoice] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [jobCodes, setJobCodes] = useState<Record<string, string>>({});
+  const [isEditingJobCode, setIsEditingJobCode] = useState(false);
+  const [jobCodeInput, setJobCodeInput] = useState('');
+  const [isSavingJobCode, setIsSavingJobCode] = useState(false);
+
+  const fetchJobCodes = async (): Promise<Record<string, string>> => {
+    const { data, error } = await supabase.from('job_codes').select('location, code');
+    if (error) {
+      console.error('Error fetching job codes:', error);
+      return jobCodes;
+    }
+    const map: Record<string, string> = {};
+    (data || []).forEach((row: any) => { map[row.location] = row.code; });
+    setJobCodes(map);
+    return map;
+  };
+
+  const fetchIsAdmin = async () => {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+    const { data } = await supabase.from('profiles').select('role').eq('id', user.id).single();
+    setIsAdmin((data as any)?.role === 'admin');
+  };
+
+  const jobCodeFor = (location: string | null | undefined) =>
+    location ? (jobCodes[location] || defaultJobCode(location)) : null;
+
+  // INV-001037-EHG-05
+  const invoiceLabel = (inv: { invoice_number: string | null; location: string | null; job_seq: number | null }) =>
+    formatInvoiceLabel(inv.invoice_number, jobCodeFor(inv.location), inv.job_seq);
 
   useEffect(() => {
     fetchLocations();
     fetchEstimateWorksheets();
     fetchInvoiceVault();
+    fetchJobCodes();
+    fetchIsAdmin();
   }, []);
 
   useEffect(() => {
@@ -374,7 +409,7 @@ export function CreateInvoicePage() {
     try {
       let query = supabase
         .from('invoices')
-        .select('id, invoice_number, location, estimate_worksheet_id, start_date, end_date, labor_markup_percent, expense_markup_percent, grand_total, amount_paid, payment_status, status, created_at')
+        .select('id, invoice_number, location, estimate_worksheet_id, start_date, end_date, labor_markup_percent, expense_markup_percent, grand_total, amount_paid, payment_status, status, created_at, job_seq')
         .eq('status', 'finalized')
         .order('created_at', { ascending: false })
         .limit(200);
@@ -1351,6 +1386,23 @@ export function CreateInvoicePage() {
     try {
       const snapshot = await persistProgressBillingSnapshot(locationSummary.estimateProgressRows, true, 'finalized');
       finalizedInvoiceNumber = snapshot?.invoiceNumber ?? null;
+      if (snapshot?.id) {
+        const { data: saved } = await supabase
+          .from('invoices')
+          .select('invoice_number, location, job_seq')
+          .eq('id', snapshot.id)
+          .single();
+        if (saved) {
+          const savedLocation: string | null = (saved as any).location;
+          // A brand-new job gets its code from the database on finalize
+          const codes = savedLocation ? await fetchJobCodes() : jobCodes;
+          finalizedInvoiceNumber = formatInvoiceLabel(
+            (saved as any).invoice_number,
+            savedLocation ? (codes[savedLocation] || defaultJobCode(savedLocation)) : null,
+            (saved as any).job_seq
+          ) || finalizedInvoiceNumber;
+        }
+      }
       await fetchInvoiceVault();
     } catch (error) {
       console.error('Error saving invoice progress snapshot:', error);
@@ -1622,12 +1674,66 @@ export function CreateInvoicePage() {
     }
   };
 
+  const saveJobCode = async () => {
+    const location = selectedLocation.trim();
+    const code = normalizeJobCode(jobCodeInput);
+    if (!location || !code || !isAdmin) return;
+
+    const takenBy = Object.entries(jobCodes).find(([loc, c]) => c === code && loc !== location)?.[0];
+    if (takenBy && !window.confirm(`${code} is already used by "${takenBy}". Use it anyway?`)) return;
+
+    setIsSavingJobCode(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      const { error } = await supabase
+        .from('job_codes')
+        .upsert({ location, code, updated_by: user?.id ?? null, updated_at: new Date().toISOString() });
+      if (error) throw error;
+      await fetchJobCodes();
+      setIsEditingJobCode(false);
+    } catch (error) {
+      console.error('Error saving job code:', error);
+      alert('Failed to save job code.');
+    } finally {
+      setIsSavingJobCode(false);
+    }
+  };
+
+  useEffect(() => {
+    setIsEditingJobCode(false);
+  }, [selectedLocation]);
+
   const deleteVaultInvoice = async () => {
     if (!selectedVaultInvoice) return;
 
-    const confirmed = window.confirm(
-      `Delete invoice ${selectedVaultInvoice.invoice_number || selectedVaultInvoice.id}? This cannot be undone.`
-    );
+    if (selectedVaultInvoice.payment_status === 'paid') {
+      alert('Paid invoices cannot be deleted.');
+      return;
+    }
+    if (!isAdmin) {
+      alert('Only admins can delete invoices.');
+      return;
+    }
+
+    // Invoices after this one for the same job move up one number.
+    const deletedSeq = selectedVaultInvoice.job_seq;
+    const renumbered = deletedSeq
+      ? invoiceVault
+          .filter((inv) => inv.location === selectedVaultInvoice.location && inv.job_seq && inv.job_seq > deletedSeq)
+          .sort((a, b) => (a.job_seq || 0) - (b.job_seq || 0))
+      : [];
+    const code = jobCodeFor(selectedVaultInvoice.location);
+    let message = `Delete invoice ${invoiceLabel(selectedVaultInvoice) || selectedVaultInvoice.id}? This cannot be undone.`;
+    if (renumbered.length > 0) {
+      message +=
+        `\n\nHeads up: ${renumbered.length === 1 ? 'this invoice' : 'these invoices'} will be renumbered. ` +
+        `Resend any that were already sent to the customer:\n` +
+        renumbered
+          .map((inv) => `• ${invoiceLabel(inv)} → ${formatInvoiceLabel(inv.invoice_number, code, (inv.job_seq || 1) - 1)}`)
+          .join('\n');
+    }
+
+    const confirmed = window.confirm(message);
     if (!confirmed) return;
 
     setIsDeletingInvoice(true);
@@ -1644,7 +1750,8 @@ export function CreateInvoicePage() {
       await fetchInvoiceVault();
     } catch (error) {
       console.error('Error deleting invoice:', error);
-      alert('Failed to delete invoice. Please try again.');
+      const detail = (error as any)?.message ? ` (${(error as any).message})` : '';
+      alert(`Failed to delete invoice${detail}.`);
     } finally {
       setIsDeletingInvoice(false);
     }
@@ -1892,6 +1999,53 @@ export function CreateInvoicePage() {
               <h3 className="text-sm font-semibold text-gray-700">
                 Billing History — {billingSummaryScope === 'location' ? selectedLocation.trim() : 'All Locations'}
               </h3>
+              {billingSummaryScope === 'location' && (
+                <div className="flex items-center gap-2 text-xs text-gray-600">
+                  <span>Job code:</span>
+                  {isEditingJobCode ? (
+                    <>
+                      <input
+                        type="text"
+                        value={jobCodeInput}
+                        onChange={(e) => setJobCodeInput(normalizeJobCode(e.target.value))}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') void saveJobCode();
+                          if (e.key === 'Escape') setIsEditingJobCode(false);
+                        }}
+                        className="w-24 px-2 py-0.5 border rounded font-mono uppercase"
+                        autoFocus
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void saveJobCode()}
+                        disabled={!jobCodeInput || isSavingJobCode}
+                        className="text-blue-700 hover:underline disabled:opacity-50"
+                      >
+                        {isSavingJobCode ? 'Saving…' : 'Save'}
+                      </button>
+                      <button type="button" onClick={() => setIsEditingJobCode(false)} className="text-gray-500 hover:underline">
+                        Cancel
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <span className="font-mono font-semibold text-gray-900">{jobCodeFor(selectedLocation.trim())}</span>
+                      {isAdmin && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setJobCodeInput(jobCodeFor(selectedLocation.trim()) || '');
+                            setIsEditingJobCode(true);
+                          }}
+                          className="text-blue-700 hover:underline"
+                        >
+                          Edit
+                        </button>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
               {billingSummary && (
                 <span className="text-xs text-gray-500">
                   {billingSummary.count} invoice{billingSummary.count === 1 ? '' : 's'} sent
@@ -1916,7 +2070,7 @@ export function CreateInvoicePage() {
                       {format(new Date(billingSummary.lastInvoice.created_at), 'MM/dd/yyyy')}
                     </div>
                     <div className="text-xs text-gray-500">
-                      #{billingSummary.lastInvoice.invoice_number || '—'} • ${formatCurrency(Number(billingSummary.lastInvoice.grand_total) || 0)}
+                      #{invoiceLabel(billingSummary.lastInvoice) || '—'} • ${formatCurrency(Number(billingSummary.lastInvoice.grand_total) || 0)}
                       {billingSummaryScope === 'all' && billingSummary.lastInvoice.location ? ` • ${billingSummary.lastInvoice.location}` : ''}
                     </div>
                   </button>
@@ -1983,7 +2137,7 @@ export function CreateInvoicePage() {
                                   }`}
                                 >
                                   <span className="text-gray-700">
-                                    #{inv.invoice_number || '—'}
+                                    #{invoiceLabel(inv) || '—'}
                                     {billingSummaryScope === 'all' && inv.location ? ` • ${inv.location}` : ''}
                                     <span className="text-gray-400"> • {format(parseISO(inv.start_date), 'MM/dd/yy')}–{format(parseISO(inv.end_date), 'MM/dd/yy')}</span>
                                   </span>
@@ -2083,7 +2237,7 @@ export function CreateInvoicePage() {
               <option value="">Select saved invoice...</option>
               {invoiceVault.map((invoice) => (
                 <option key={invoice.id} value={invoice.id}>
-                  {(invoice.invoice_number || 'No #')} - {(invoice.location || 'No Location')} - ${invoice.grand_total.toFixed(2)} ({invoice.payment_status})
+                  {(invoiceLabel(invoice) || 'No #')} - {(invoice.location || 'No Location')} - ${invoice.grand_total.toFixed(2)} ({invoice.payment_status})
                 </option>
               ))}
             </select>
@@ -2110,7 +2264,20 @@ export function CreateInvoicePage() {
             <button
               type="button"
               onClick={deleteVaultInvoice}
-              disabled={!selectedVaultInvoice || isSavingPayment || isDeletingInvoice}
+              disabled={
+                !selectedVaultInvoice ||
+                !isAdmin ||
+                selectedVaultInvoice.payment_status === 'paid' ||
+                isSavingPayment ||
+                isDeletingInvoice
+              }
+              title={
+                !isAdmin
+                  ? 'Only admins can delete invoices'
+                  : selectedVaultInvoice?.payment_status === 'paid'
+                    ? 'Paid invoices cannot be deleted'
+                    : undefined
+              }
               className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 disabled:opacity-50"
             >
               {isDeletingInvoice ? 'Deleting...' : 'Delete Invoice'}
@@ -2118,7 +2285,7 @@ export function CreateInvoicePage() {
           </div>
           {selectedVaultInvoice && (
             <p className="mt-2 text-xs text-gray-600">
-              Invoice {selectedVaultInvoice.invoice_number || 'No #'} • Total: ${selectedVaultInvoice.grand_total.toFixed(2)} • Paid: ${selectedVaultInvoice.amount_paid.toFixed(2)} • Remaining: ${Math.max(0, selectedVaultInvoice.grand_total - selectedVaultInvoice.amount_paid).toFixed(2)}
+              Invoice {invoiceLabel(selectedVaultInvoice) || 'No #'} • Total: ${selectedVaultInvoice.grand_total.toFixed(2)} • Paid: ${selectedVaultInvoice.amount_paid.toFixed(2)} • Remaining: ${Math.max(0, selectedVaultInvoice.grand_total - selectedVaultInvoice.amount_paid).toFixed(2)}
             </p>
           )}
           {isVaultLoading && <p className="mt-2 text-xs text-gray-500">Loading invoice vault...</p>}
