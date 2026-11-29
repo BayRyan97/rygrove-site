@@ -1106,6 +1106,8 @@ export const generateClientInvoicePDF = (invoiceData: InvoiceData) => {
 
   // Generate filename
   const dateStr = format(new Date(), 'yyyy-MM-dd');
-  const filename = `Invoice-${invoiceData.location.replace(/[^a-z0-9]/gi, '_')}-${dateStr}.pdf`;
+  const filename = invoiceData.invoiceNumber
+    ? `${invoiceData.invoiceNumber.replace(/[^a-z0-9-]/gi, '_')}-${invoiceData.location.replace(/[^a-z0-9]/gi, '_')}.pdf`
+    : `Invoice-${invoiceData.location.replace(/[^a-z0-9]/gi, '_')}-${dateStr}.pdf`;
   doc.save(filename);
 };
