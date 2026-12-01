@@ -60,7 +60,7 @@ export function JobExpenseList({ refreshKey }: JobExpenseListProps) {
   const total = rows.reduce((sum, r) => sum + Number(r.amount || 0), 0);
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border border-gray-200">
+    <div className="bg-surface rounded-lg shadow-sm border border-gray-200">
       <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
         <h3 className="text-lg font-medium text-gray-900">Submitted Expenses</h3>
         <span className="text-sm font-semibold text-gray-700">{currency(total)}</span>

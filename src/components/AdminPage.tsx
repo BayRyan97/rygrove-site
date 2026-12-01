@@ -859,7 +859,7 @@ function AdminPage() {
                 onClick={() => setActiveView('users')}
                 className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                   activeView === 'users' 
-                    ? 'bg-white text-blue-600 shadow-sm' 
+                    ? 'bg-surface text-blue-600 shadow-sm' 
                     : 'text-gray-600 hover:text-gray-800'
                 }`}
               >
@@ -869,7 +869,7 @@ function AdminPage() {
                 onClick={() => setActiveView('time-entries')}
                 className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                   activeView === 'time-entries' 
-                    ? 'bg-white text-blue-600 shadow-sm' 
+                    ? 'bg-surface text-blue-600 shadow-sm' 
                     : 'text-gray-600 hover:text-gray-800'
                 }`}
               >
@@ -879,7 +879,7 @@ function AdminPage() {
                 onClick={() => setActiveView('create-user')}
                 className={`px-3 py-1 rounded-md text-sm font-medium transition-colors ${
                   activeView === 'create-user' 
-                    ? 'bg-white text-blue-600 shadow-sm' 
+                    ? 'bg-surface text-blue-600 shadow-sm' 
                     : 'text-gray-600 hover:text-gray-800'
                 }`}
               >
@@ -930,7 +930,7 @@ function AdminPage() {
 
         {/* Filters Panel */}
         {activeView === 'time-entries' && showFilters && (
-          <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+          <div className="bg-surface p-4 rounded-lg border border-gray-200 shadow-sm">
             <div className="flex items-center gap-4">
               <div className="flex-1">
                 <label className="block text-sm font-medium text-gray-700 mb-1">Start Date</label>
@@ -999,7 +999,7 @@ function AdminPage() {
 
       {/* Content */}
       {activeView === 'create-user' ? (
-        <div className="bg-white rounded-lg shadow p-6">
+        <div className="bg-surface rounded-lg shadow p-6">
           <form onSubmit={createUser} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
@@ -1091,7 +1091,7 @@ function AdminPage() {
           </form>
         </div>
       ) : activeView === 'users' ? (
-        <div className="bg-white rounded-lg shadow overflow-x-auto">
+        <div className="bg-surface rounded-lg shadow overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>
@@ -1115,7 +1115,7 @@ function AdminPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody className="bg-surface divide-y divide-gray-200">
               {filteredUsers.map((user) => (
                 <tr key={user.id}>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -1256,7 +1256,7 @@ function AdminPage() {
           </table>
         </div>
       ) : (
-        <div className="bg-white rounded-lg shadow overflow-x-auto">
+        <div className="bg-surface rounded-lg shadow overflow-x-auto">
           <div className="max-h-[calc(100vh-16rem)] overflow-y-auto overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50 sticky top-0">
@@ -1287,7 +1287,7 @@ function AdminPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-surface divide-y divide-gray-200">
                 {filteredTimeEntries.map((entry) => (
                   <React.Fragment key={entry.id}>
                     <tr className="hover:bg-gray-50">
@@ -1492,8 +1492,8 @@ function AdminPage() {
       {/* Profile Picture Upload Modal */}
       {editingProfilePicture && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+          <div className="bg-surface rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-surface border-b border-gray-200 px-6 py-4 flex items-center justify-between">
               <h3 className="text-lg font-semibold text-gray-800">
                 Profile Picture for {editingProfilePicture.full_name}
               </h3>

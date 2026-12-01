@@ -438,7 +438,7 @@ export function AskAiPage() {
 
       <div className={`grid grid-cols-1 ${isHistoryOpen ? 'md:grid-cols-[280px,1fr]' : 'md:grid-cols-1'} gap-4`}>
         <aside
-          className={`rounded-xl border border-gray-200 bg-white p-3 h-[560px] overflow-y-auto ${
+          className={`rounded-xl border border-gray-200 bg-surface p-3 h-[560px] overflow-y-auto ${
             isHistoryOpen ? 'block' : 'hidden'
           }`}
         >
@@ -507,7 +507,7 @@ export function AskAiPage() {
           )}
         </aside>
 
-        <section className="rounded-xl border border-gray-200 bg-white p-4 flex flex-col h-[560px]">
+        <section className="rounded-xl border border-gray-200 bg-surface p-4 flex flex-col h-[560px]">
           <div className="mb-3 flex items-center justify-between">
             <div className="text-sm font-semibold text-gray-700">Conversation</div>
             <button
@@ -557,7 +557,7 @@ export function AskAiPage() {
                     <p className="text-sm text-gray-700 whitespace-pre-wrap">{message.content}</p>
 
                     {resultTable && (
-                      <div className="mt-4 rounded-lg border border-gray-200 bg-white overflow-hidden">
+                      <div className="mt-4 rounded-lg border border-gray-200 bg-surface overflow-hidden">
                         <div className="px-3 py-2 text-xs font-semibold text-gray-700 border-b border-gray-200 bg-gray-50 flex items-center justify-between">
                           <span>{resultTable.title}</span>
                           <button
@@ -583,7 +583,7 @@ export function AskAiPage() {
                             </thead>
                             <tbody>
                               {resultTable.rows.map((row, rowIndex) => (
-                                <tr key={`row-${rowIndex}`} className="odd:bg-white even:bg-gray-50/60">
+                                <tr key={`row-${rowIndex}`} className="odd:bg-surface even:bg-gray-50/60">
                                   {row.map((cell, cellIndex) => (
                                     <td key={`cell-${rowIndex}-${cellIndex}`} className="px-3 py-2 text-gray-700 border-b border-gray-100">
                                       {cell}
@@ -598,7 +598,7 @@ export function AskAiPage() {
                     )}
 
                       {!isUser && (
-                        <details className="mt-3 rounded-lg border border-gray-200 bg-white">
+                        <details className="mt-3 rounded-lg border border-gray-200 bg-surface">
                           <summary className="cursor-pointer list-none px-3 py-2 text-xs font-semibold text-gray-700 flex items-center justify-between">
                             <span>Sources</span>
                             <span className="text-[11px] text-gray-500">expand</span>
@@ -636,7 +636,7 @@ export function AskAiPage() {
                       )}
 
                     {canRenderChart && (
-                      <div className="mt-4 rounded-lg border border-gray-200 bg-white p-3">
+                      <div className="mt-4 rounded-lg border border-gray-200 bg-surface p-3">
                         <div className="text-xs font-semibold text-gray-700 mb-2">
                           {rawChart.title || 'Location chart'}
                         </div>

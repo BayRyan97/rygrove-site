@@ -453,7 +453,7 @@ export function ProfilePictureUploader({
       {/* Delete Confirmation Dialog */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 max-w-sm mx-4 shadow-xl">
+          <div className="bg-surface rounded-lg p-6 max-w-sm mx-4 shadow-xl">
             <h3 className="text-lg font-semibold mb-2">Delete Profile Picture?</h3>
             <p className="text-gray-600 mb-4">
               This action cannot be undone. Your profile picture will be permanently removed.

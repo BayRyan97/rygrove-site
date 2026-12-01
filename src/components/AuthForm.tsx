@@ -273,7 +273,7 @@ export function AuthForm() {
 
   return (
     <div className="w-full max-w-md">
-      <form onSubmit={handleSubmit} className="bg-white shadow-xl rounded-2xl px-8 pt-6 pb-8 mb-4 card-hover">
+      <form onSubmit={handleSubmit} className="bg-surface shadow-xl rounded-2xl px-8 pt-6 pb-8 mb-4 card-hover">
         {(mode === 'reset-password' || mode === 'update-password') && (
           <button
             type="button"

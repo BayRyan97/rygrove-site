@@ -2,6 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Page background + default text color. Using the theme variables means
+   iOS overscroll/bounce areas match the theme instead of showing white. */
+@layer base {
+  html {
+    background-color: rgb(var(--color-page));
+  }
+  body {
+    @apply text-gray-900;
+  }
+  /* In dark mode, give text fields the panel color instead of the browser's
+     default dark gray, so they match the date/select fields. */
+  .dark input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']):not([type='file']),
+  .dark textarea {
+    background-color: rgb(var(--color-surface));
+  }
+}
+
 @layer components {
   .btn-hover {
     @apply transition-all duration-300 ease-in-out;
@@ -38,6 +55,19 @@
     background-attachment: fixed;
     min-height: 100vh;
   }
+
+  .dark .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      #0f141c 0%,
+      #111a2a 30%,
+      #13203a 55%,
+      #15264a 80%,
+      #172554 100%
+    );
+    background-size: 100% 300vh;
+    background-attachment: fixed;
+  }
 }
 
 button {
@@ -65,7 +95,7 @@ button:active:not(:disabled) {
   input[type='datetime-local'],
   input[type='month'],
   select:not([multiple]) {
-    background-color: #fff;
+    background-color: rgb(var(--color-surface));
   }
 }
 

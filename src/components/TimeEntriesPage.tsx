@@ -738,7 +738,7 @@ export function TimeEntriesPage() {
                 if (el) entryRefs.current.set(entry.id, el);
                 else entryRefs.current.delete(entry.id);
               }}
-              className="bg-white rounded-lg shadow-sm p-6 border border-gray-200"
+              className="bg-surface rounded-lg shadow-sm p-6 border border-gray-200"
             >
               <div className="flex justify-between items-start mb-4">
                 <h3 className="text-lg font-medium text-gray-900">
@@ -831,7 +831,7 @@ export function TimeEntriesPage() {
                         placeholder={entry.user_id ? 'Add another person' : 'Select employee(s)'}
                       />
                       {activeEmployeeDropdownIndex === entryIndex && availableEmployees(entry, entryIndex).length > 0 && (
-                          <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                          <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                             {availableEmployees(entry, entryIndex).map((employee, i) => (
                                 <button
                                   key={employee.id}
@@ -915,7 +915,7 @@ export function TimeEntriesPage() {
                       onClick={() => setActiveDropdownIndex(entryIndex)}
                     />
                     {activeDropdownIndex === entryIndex && locations.length > 0 && (
-                      <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                      <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                         {locations
                           .filter(loc => loc.toLowerCase().includes((entry.location || '').toLowerCase()))
                           .map((location, i) => (
@@ -1179,7 +1179,7 @@ export function TimeEntriesPage() {
                           />
                           {activeRetailerDropdownIndex?.entry === entryIndex &&
                            activeRetailerDropdownIndex?.expense === expenseIndex && (
-                            <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                            <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                               {retailers
                                 .filter(r => r.name.toLowerCase().startsWith((expense.retailer_name || '').toLowerCase()))
                                 .map((retailer, i) => {

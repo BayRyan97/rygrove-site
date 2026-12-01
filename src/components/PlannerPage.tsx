@@ -1089,7 +1089,7 @@ export default function PlannerPage() {
 
       {/* Bulk Task Actions */}
       {showBulkTaskActions && isAdmin && (
-        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-2xl p-4 flex gap-3 z-50 border-2 border-blue-500">
+        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-surface rounded-lg shadow-2xl p-4 flex gap-3 z-50 border-2 border-blue-500">
           <span className="text-sm font-medium text-gray-700 flex items-center">
             {selectedTaskIds.size} task{selectedTaskIds.size !== 1 ? 's' : ''} selected
           </span>
@@ -1150,12 +1150,12 @@ export default function PlannerPage() {
 
       {/* Gantt Chart */}
       {selectedProjectId && (
-        <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-2xl overflow-hidden">
+        <div className="bg-gradient-to-br from-gray-50 to-surface rounded-2xl shadow-2xl overflow-hidden">
           <div className="flex h-full">
             {/* Left Column - Frozen */}
-            <div className="w-72 flex-shrink-0 bg-white/50 backdrop-blur-sm border-r border-gray-200/50 flex flex-col">
+            <div className="w-72 flex-shrink-0 bg-surface/50 backdrop-blur-sm border-r border-gray-200/50 flex flex-col">
               {/* Header */}
-              <div className="sticky top-0 bg-white/90 backdrop-blur-md p-4 font-bold text-base text-gray-900 flex items-center justify-between z-10" style={{ height: '68px' }}>
+              <div className="sticky top-0 bg-surface/90 backdrop-blur-md p-4 font-bold text-base text-gray-900 flex items-center justify-between z-10" style={{ height: '68px' }}>
                 <div className="flex items-center gap-3">
                   {isAdmin && (
                     <input
@@ -1219,7 +1219,7 @@ export default function PlannerPage() {
                               e.stopPropagation();
                               autoSortCategory(group.category.id);
                             }}
-                            className="ml-auto p-1 rounded text-gray-500 hover:text-gray-800 hover:bg-white/70 transition-colors"
+                            className="ml-auto p-1 rounded text-gray-500 hover:text-gray-800 hover:bg-surface/70 transition-colors"
                             title="Auto sort by start date"
                           >
                             <ArrowDownWideNarrow size={14} />
@@ -1240,7 +1240,7 @@ export default function PlannerPage() {
                             onDragOver={(e) => handleTaskDragOver(e, group.category.id, taskIdx)}
                             onDrop={handleTaskDrop}
                             onDragEnd={handleTaskDragEnd}
-                            className={`relative px-4 h-14 flex items-center gap-3 text-sm hover:bg-white/60 group transition-all duration-150 bg-gradient-to-r ${getCategoryColor(group.category.id).light} bg-opacity-30 ${draggedTaskId === task.id ? 'opacity-40' : ''}`}
+                            className={`relative px-4 h-14 flex items-center gap-3 text-sm hover:bg-surface/60 group transition-all duration-150 bg-gradient-to-r ${getCategoryColor(group.category.id).light} bg-opacity-30 ${draggedTaskId === task.id ? 'opacity-40' : ''}`}
                           >
                             {/* Drop indicator line */}
                             {taskDropTarget && draggedTaskId && taskDropTarget.categoryId === group.category.id && (
@@ -1295,7 +1295,7 @@ export default function PlannerPage() {
                                 <button
                                   onClick={(e) => { e.stopPropagation(); nudgeTask(task, -1); }}
                                   disabled={taskIdx === 0}
-                                  className="p-0.5 hover:bg-white rounded text-gray-600 disabled:opacity-30 disabled:cursor-default"
+                                  className="p-0.5 hover:bg-surface rounded text-gray-600 disabled:opacity-30 disabled:cursor-default"
                                   title="Move up"
                                 >
                                   <ChevronUp size={14} />
@@ -1303,7 +1303,7 @@ export default function PlannerPage() {
                                 <button
                                   onClick={(e) => { e.stopPropagation(); nudgeTask(task, 1); }}
                                   disabled={taskIdx === group.tasks.length - 1}
-                                  className="p-0.5 hover:bg-white rounded text-gray-600 disabled:opacity-30 disabled:cursor-default"
+                                  className="p-0.5 hover:bg-surface rounded text-gray-600 disabled:opacity-30 disabled:cursor-default"
                                   title="Move down"
                                 >
                                   <ChevronDown size={14} />
@@ -1331,9 +1331,9 @@ export default function PlannerPage() {
               </div>
 
               {/* Right Column - Scrollable Timeline */}
-              <div className="flex-1 overflow-x-auto flex flex-col bg-gradient-to-br from-white to-gray-50/30">
+              <div className="flex-1 overflow-x-auto flex flex-col bg-gradient-to-br from-surface to-gray-50/30">
                 {/* Headers */}
-                <div className="sticky top-0 z-10 bg-white/95 backdrop-blur-md" style={{ height: '68px' }}>
+                <div className="sticky top-0 z-10 bg-surface/95 backdrop-blur-md" style={{ height: '68px' }}>
                   <div className="flex-1 flex flex-col shadow-sm h-full">
                     {/* Day row with month labels */}
                     <div className="flex items-center border-b border-gray-200 h-full">
@@ -1461,7 +1461,7 @@ export default function PlannerPage() {
                         return (
                           <div 
                             key={taskIdx} 
-                            className={`h-14 flex items-center hover:bg-white/40 transition-colors relative bg-gradient-to-r ${getCategoryColor(group.category.id).light} bg-opacity-30`}
+                            className={`h-14 flex items-center hover:bg-surface/40 transition-colors relative bg-gradient-to-r ${getCategoryColor(group.category.id).light} bg-opacity-30`}
                             style={{ minWidth: `${viewportDays.length * 70}px` }}
                           >
                             {position && (
@@ -1518,7 +1518,7 @@ export default function PlannerPage() {
 
       {/* Bulk Note Actions */}
       {showBulkNoteActions && (
-        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-white rounded-lg shadow-2xl p-4 flex gap-3 z-50 border-2 border-yellow-500">
+        <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-surface rounded-lg shadow-2xl p-4 flex gap-3 z-50 border-2 border-yellow-500">
           <span className="text-sm font-medium text-gray-700 flex items-center">
             {selectedNoteIds.size} note{selectedNoteIds.size !== 1 ? 's' : ''} selected
           </span>
@@ -1574,7 +1574,7 @@ export default function PlannerPage() {
 
       {/* Notes Board */}
       {selectedProjectId && (
-        <div className="bg-gradient-to-br from-gray-50 to-white rounded-2xl shadow-2xl p-6">
+        <div className="bg-gradient-to-br from-gray-50 to-surface rounded-2xl shadow-2xl p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="flex items-center text-xl font-bold text-gray-900">
               <StickyNote className="mr-2" size={24} />
@@ -1648,7 +1648,7 @@ export default function PlannerPage() {
                   {note.category_id && (() => {
                     const category = categories.find(c => c.id === note.category_id);
                     return category ? (
-                      <div className="inline-block px-2 py-0.5 bg-white/50 rounded-full text-xs font-medium text-gray-700 mb-2">
+                      <div className="inline-block px-2 py-0.5 bg-surface/50 rounded-full text-xs font-medium text-gray-700 mb-2">
                         {category.name}
                       </div>
                     ) : null;
@@ -1677,7 +1677,7 @@ export default function PlannerPage() {
       {/* Modals */}
       {showProjectModal && isAdmin && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-96">
+          <div className="bg-surface rounded-lg p-6 w-96">
             <h2 className="text-xl font-bold mb-4">New Project</h2>
             <input
               type="text"
@@ -1713,7 +1713,7 @@ export default function PlannerPage() {
 
       {showCategoryModal && isAdmin && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-96">
+          <div className="bg-surface rounded-lg p-6 w-96">
             <h2 className="text-xl font-bold mb-4">New Category</h2>
             <input
               type="text"
@@ -1775,7 +1775,7 @@ export default function PlannerPage() {
 
       {showEditCategoryModal && isAdmin && editingCategory && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-96">
+          <div className="bg-surface rounded-lg p-6 w-96">
             <h2 className="text-xl font-bold mb-4">Edit Category</h2>
             <input
               type="text"
@@ -1840,7 +1840,7 @@ export default function PlannerPage() {
 
       {showTaskModal && isAdmin && categories.length > 0 && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-96">
+          <div className="bg-surface rounded-lg p-6 w-96">
             <h2 className="text-xl font-bold mb-4">New Task</h2>
             <input
               type="text"
@@ -1899,7 +1899,7 @@ export default function PlannerPage() {
       {/* Task Detail/Edit Modal */}
       {showTaskDetailModal && selectedTask && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-[500px] max-h-[90vh] overflow-y-auto">
+          <div className="bg-surface rounded-lg p-6 w-[500px] max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold">Task Details</h2>
               <button
@@ -2025,7 +2025,7 @@ export default function PlannerPage() {
       {/* New Note Modal */}
       {showNoteModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-96">
+          <div className="bg-surface rounded-lg p-6 w-96">
             <h2 className="text-xl font-bold mb-4">New Note</h2>
             <input
               type="text"
@@ -2072,7 +2072,7 @@ export default function PlannerPage() {
       {/* Note Detail Modal */}
       {showNoteDetailModal && selectedNote && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-[600px] max-h-[90vh] overflow-y-auto">
+          <div className="bg-surface rounded-lg p-6 w-[600px] max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-xl font-bold">Note Details</h2>
               <button
@@ -2227,7 +2227,7 @@ export default function PlannerPage() {
       {/* Promote Note to Task Modal */}
       {showPromoteNoteModal && promotingNote && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-lg p-6 w-96">
+          <div className="bg-surface rounded-lg p-6 w-96">
             <h2 className="text-xl font-bold mb-4">Add to Gantt Chart</h2>
             <p className="text-sm text-gray-600 mb-4">
               Set dates to add "<strong>{promotingNote.title}</strong>" to the gantt chart as a task.
