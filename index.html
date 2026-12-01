@@ -7,7 +7,23 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Rygrove</title>
+    <script>
+      // Set the theme before the first paint so dark mode never flashes white.
+      // Keep in sync with src/lib/theme.ts.
+      (function () {
+        var pref = null;
+        try { pref = localStorage.getItem('rygrove-theme'); } catch (e) {}
+        var dark = pref === 'dark' ||
+          (pref !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) {
+          document.documentElement.classList.add('dark');
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1a2029');
+        }
+      })();
+    </script>
 
   </head>
   <body>

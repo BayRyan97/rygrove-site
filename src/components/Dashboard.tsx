@@ -15,6 +15,7 @@ import { ProfilePictureUploader } from './ProfilePictureUploader';
 import { ProfileAvatar } from './ProfileAvatar';
 import { ProtectedRoute } from './ProtectedRoute';
 import { LandingPage } from './LandingPage';
+import { ThemeToggle } from './ThemeToggle';
 
 interface DashboardProps {
   user: SupabaseUser;
@@ -178,14 +179,14 @@ export function Dashboard({ user }: DashboardProps) {
     <div
       className={`min-h-screen ${
         activeTab === 'admin'
-          ? 'bg-gradient-to-br from-white via-red-50 to-red-300'
+          ? 'bg-gradient-to-br from-surface via-red-50 to-red-300'
           : activeTab === 'create-invoice'
-            ? 'bg-gradient-to-br from-white via-green-50 to-emerald-300'
+            ? 'bg-gradient-to-br from-surface via-green-50 to-emerald-300'
           : 'gradient-bg'
       }`}
     >
       {/* Header */}
-      <div className="fixed top-0 left-0 right-0 bg-white shadow-lg z-50 rounded-b-xl">
+      <div className="fixed top-0 left-0 right-0 bg-surface shadow-lg z-50 rounded-b-xl">
         <div className="container mx-auto px-4">
           <div className="h-16 flex items-center justify-between">
             <div className="flex items-center">
@@ -205,7 +206,7 @@ export function Dashboard({ user }: DashboardProps) {
                   <ChevronDown className={`h-4 w-4 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
                 </button>
                 {isDropdownOpen && (
-                  <div className="absolute top-full left-0 mt-1 w-52 bg-white rounded-xl shadow-xl border border-gray-200 py-2">
+                  <div className="absolute top-full left-0 mt-1 w-52 bg-surface rounded-xl shadow-xl border border-gray-200 py-2">
                     {(() => {
                       const visibleItems = visibleMenuItems.filter(item => item.show);
                       const coreItems = visibleItems.filter(item => item.group === 'core');
@@ -281,7 +282,7 @@ export function Dashboard({ user }: DashboardProps) {
                   />
                 </button>
                 {isUserDropdownOpen && (
-                  <div className="absolute top-full right-0 mt-1 w-[500px] bg-white rounded-xl shadow-xl border border-gray-200 p-4 z-50 max-h-[90vh] overflow-y-auto">
+                  <div className="absolute top-full right-0 mt-1 w-[500px] bg-surface rounded-xl shadow-xl border border-gray-200 p-4 z-50 max-h-[90vh] overflow-y-auto">
                     <div className="mb-4 pb-4 border-b border-gray-200">
                       <h3 className="font-medium text-gray-900 mb-3">Profile Picture</h3>
                       <ProfilePictureUploader
@@ -298,7 +299,11 @@ export function Dashboard({ user }: DashboardProps) {
                         }}
                       />
                     </div>
-                    
+
+                    <div className="mb-4 pb-4 border-b border-gray-200">
+                      <ThemeToggle />
+                    </div>
+
                     <button
                       onClick={() => {
                         handleSignOut();
@@ -331,7 +336,7 @@ export function Dashboard({ user }: DashboardProps) {
       {isMenuOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setIsMenuOpen(false)}>
           <div
-            className="fixed top-16 right-0 bottom-0 w-64 bg-white shadow-xl"
+            className="fixed top-16 right-0 bottom-0 w-64 bg-surface shadow-xl"
             onClick={e => e.stopPropagation()}
           >
             <nav className="p-4 space-y-2">
@@ -355,6 +360,9 @@ export function Dashboard({ user }: DashboardProps) {
                   </button>
                 );
               })}
+              <div className="pt-4 mt-2 border-t border-gray-200">
+                <ThemeToggle />
+              </div>
               <button
                 onClick={() => {
                   handleSignOut();
@@ -376,8 +384,8 @@ export function Dashboard({ user }: DashboardProps) {
           <div
             className={`rounded-2xl shadow-xl p-6 card-hover ${
               activeTab === 'admin'
-                ? 'bg-gradient-to-br from-white via-red-50 to-red-300'
-                : 'bg-white'
+                ? 'bg-gradient-to-br from-surface via-red-50 to-red-300'
+                : 'bg-surface'
             }`}
           >
             {!profileLoaded ? (

@@ -1212,7 +1212,7 @@ export function ViewActivityPage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+      <div className="bg-surface rounded-lg shadow-sm p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
@@ -1227,7 +1227,7 @@ export function ViewActivityPage() {
                     setShowDateRangeDropdown(!showDateRangeDropdown);
                   }
                 }}
-                className="w-full pl-10 pr-10 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-left bg-white text-gray-900"
+                className="w-full pl-10 pr-10 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-left bg-surface text-gray-900"
               >
                 {dateRangeOption === 'week' && 'Last Week'}
                 {dateRangeOption === 'month' && 'Last Month'}
@@ -1241,7 +1241,7 @@ export function ViewActivityPage() {
                 size={20}
               />
               {showDateRangeDropdown && (
-                <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200">
+                <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200">
                   <button
                     type="button"
                     onClick={() => {
@@ -1375,7 +1375,7 @@ export function ViewActivityPage() {
                     setShowPersonDropdown(!showPersonDropdown);
                   }
                 }}
-                className="w-full pl-10 pr-10 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-left bg-white"
+                className="w-full pl-10 pr-10 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-left bg-surface"
               >
                 {selectedPersons.length === 0 ? (
                   <span className="text-gray-500">All Users</span>
@@ -1390,7 +1390,7 @@ export function ViewActivityPage() {
                 size={20}
               />
               {showPersonDropdown && (
-                <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                   <button
                     type="button"
                     onClick={() => {
@@ -1480,7 +1480,7 @@ export function ViewActivityPage() {
                 onClick={() => setShowLocationDropdown(!showLocationDropdown)}
               />
               {showLocationDropdown && locations.length > 0 && (
-                <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                   <button
                     type="button"
                     onClick={() => {
@@ -1549,14 +1549,14 @@ export function ViewActivityPage() {
               ? (summary.totalExpenses > 0 ? 'lg:grid-cols-3' : 'lg:grid-cols-2')
               : (summary.totalExpenses > 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3')
           } gap-4 ${isSupervisor ? 'justify-items-center' : ''}`}>
-            <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full">
+            <div className="bg-surface rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full">
               <h3 className="text-sm font-medium text-gray-500 mb-1">Total Hours</h3>
               <p className="text-2xl font-semibold text-gray-900">
                 {formatHours(summary.totalHours)}
               </p>
             </div>
             {!isSupervisor && (
-              <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full">
+              <div className="bg-surface rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full">
                 <h3 className="text-sm font-medium text-gray-500 mb-1">Total Labor Cost</h3>
                 <p className="text-2xl font-semibold text-gray-900">
                   {formatCurrency(totalLaborCost)}
@@ -1566,7 +1566,7 @@ export function ViewActivityPage() {
             {summary.totalExpenses > 0 && (
               <button
                 onClick={() => setIsExpensesModalOpen(true)}
-                className="bg-white rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full hover:bg-gray-50 transition-colors cursor-pointer"
+                className="bg-surface rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full hover:bg-gray-50 transition-colors cursor-pointer"
               >
                 <h3 className="text-sm font-medium text-gray-500 mb-1">Total Expenses</h3>
                 <p className="text-2xl font-semibold text-gray-900">
@@ -1575,7 +1575,7 @@ export function ViewActivityPage() {
                 <p className="text-xs text-blue-600 mt-1">Click to view receipts</p>
               </button>
             )}
-            <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full">
+            <div className="bg-surface rounded-lg shadow-sm p-4 border border-gray-200 flex flex-col items-center justify-center text-center w-full">
               <h3 className="text-sm font-medium text-gray-500 mb-1">Unique Locations</h3>
               <p className="text-2xl font-semibold text-gray-900">
                 {summary.uniqueLocations.size}
@@ -1584,14 +1584,14 @@ export function ViewActivityPage() {
           </div>
 
           {(chartData || pieChartData) && (
-            <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+            <div className="bg-surface rounded-lg shadow-sm p-6 border border-gray-200">
               <div className="flex justify-center mb-6">
                 <div className="inline-flex items-center bg-gray-100 rounded-lg p-1">
                   <button
                     onClick={() => setChartType('bar')}
                     className={`px-6 py-2 rounded-md text-sm font-medium transition-all ${
                       chartType === 'bar'
-                        ? 'bg-white text-blue-600 shadow-sm'
+                        ? 'bg-surface text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
@@ -1601,7 +1601,7 @@ export function ViewActivityPage() {
                     onClick={() => setChartType('pie')}
                     className={`px-6 py-2 rounded-md text-sm font-medium transition-all ${
                       chartType === 'pie'
-                        ? 'bg-white text-blue-600 shadow-sm'
+                        ? 'bg-surface text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
                     }`}
                   >
@@ -1675,7 +1675,7 @@ export function ViewActivityPage() {
               const totalEntries = Array.from(personGroup.locations.values()).reduce((sum, loc) => sum + loc.entries.length, 0);
 
               return (
-                <div key={personName} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                <div key={personName} className="bg-surface rounded-lg shadow-sm border border-gray-200 overflow-hidden">
                   <button
                     onClick={() => togglePersonExpanded(personName)}
                     className="w-full p-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
@@ -1723,7 +1723,7 @@ export function ViewActivityPage() {
                           const isLocationExpanded = expandedLocations.has(locationKey);
 
                           return (
-                            <div key={locationKey} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                            <div key={locationKey} className="bg-surface rounded-lg border border-gray-200 overflow-hidden">
                               <button
                                 onClick={() => toggleLocationExpanded(personName, location)}
                                 className="w-full p-3 flex items-center justify-between hover:bg-gray-50 transition-colors"
@@ -1769,7 +1769,7 @@ export function ViewActivityPage() {
                                       }
 
                                       return (
-                                        <div key={entry.id} className="bg-white rounded-lg border border-gray-200 p-3">
+                                        <div key={entry.id} className="bg-surface rounded-lg border border-gray-200 p-3">
                                           {editingEntryId === entry.id && editValues ? (
                                             <div className="space-y-3">
                                               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -2018,15 +2018,15 @@ export function ViewActivityPage() {
       )}
 
       {entries.length === 0 && !isLoading && (
-        <div className="text-center py-12 bg-white rounded-lg border border-gray-200">
+        <div className="text-center py-12 bg-surface rounded-lg border border-gray-200">
           <p className="text-gray-500">No activities found for the selected criteria.</p>
         </div>
       )}
 
       {isEditModalOpen && (selectedEntry || selectedEntries.length > 0) && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+          <div className="bg-surface rounded-lg shadow-xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-surface border-b border-gray-200 px-6 py-4 flex items-center justify-between">
               <div>
                 {selectedEntry ? (
                   <>
@@ -2297,8 +2297,8 @@ export function ViewActivityPage() {
 
       {isExpensesModalOpen && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
+          <div className="bg-surface rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="sticky top-0 bg-surface border-b border-gray-200 px-6 py-4 flex items-center justify-between">
               <div>
                 <h3 className="text-lg font-semibold text-gray-800">All Expense Receipts</h3>
                 <p className="text-sm text-gray-500">

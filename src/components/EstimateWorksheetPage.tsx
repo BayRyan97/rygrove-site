@@ -527,7 +527,7 @@ export function EstimateWorksheetPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-lg border border-gray-300 p-4">
+      <div className="bg-surface rounded-lg border border-gray-300 p-4">
         <label className="block text-sm font-medium text-gray-700 mb-2">
           Job Name
         </label>
@@ -653,7 +653,7 @@ export function EstimateWorksheetPage() {
 
       {showLoadModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-6 max-w-3xl w-full mx-4 max-h-[80vh] overflow-y-auto shadow-2xl">
+          <div className="bg-surface rounded-2xl p-6 max-w-3xl w-full mx-4 max-h-[80vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold text-gray-800">Load Estimate</h3>
               <button
@@ -744,7 +744,7 @@ export function EstimateWorksheetPage() {
 
       {showSaveAsModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl">
+          <div className="bg-surface rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold text-gray-800">Save As New Version</h3>
               <button

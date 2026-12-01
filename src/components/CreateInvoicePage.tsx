@@ -1759,7 +1759,7 @@ export function CreateInvoicePage() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+      <div className="bg-surface rounded-lg shadow-sm p-6 border border-gray-200">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="location-dropdown-container">
             <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
@@ -1783,7 +1783,7 @@ export function CreateInvoicePage() {
                 onClick={() => setShowLocationDropdown(!showLocationDropdown)}
               />
               {showLocationDropdown && filteredLocations.length > 0 && (
-                <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                   {filteredLocations.map((loc, index) => (
                     <button
                       key={loc}
@@ -1803,7 +1803,7 @@ export function CreateInvoicePage() {
                 </div>
               )}
               {showLocationDropdown && filteredLocations.length === 0 && selectedLocation && (
-                <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 px-4 py-3 text-sm text-gray-500">
+                <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 px-4 py-3 text-sm text-gray-500">
                   No locations found matching "{selectedLocation}"
                 </div>
               )}
@@ -1839,7 +1839,7 @@ export function CreateInvoicePage() {
                 }}
               />
               {showEstimateDropdown && (
-                <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                   <button
                     type="button"
                     onClick={() => {
@@ -1898,7 +1898,7 @@ export function CreateInvoicePage() {
                   className={`px-3 py-1.5 text-sm rounded border ${
                     datePreset === 'this-month' 
                       ? 'bg-blue-50 border-blue-500 text-blue-700' 
-                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                      : 'bg-surface border-gray-300 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
                   This Month
@@ -1914,7 +1914,7 @@ export function CreateInvoicePage() {
                   className={`px-3 py-1.5 text-sm rounded border ${
                     datePreset === 'last-month' 
                       ? 'bg-blue-50 border-blue-500 text-blue-700' 
-                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                      : 'bg-surface border-gray-300 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
                   Last Month
@@ -1932,7 +1932,7 @@ export function CreateInvoicePage() {
                   className={`px-3 py-1.5 text-sm rounded border ${
                     datePreset === 'last-3-months' 
                       ? 'bg-blue-50 border-blue-500 text-blue-700' 
-                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                      : 'bg-surface border-gray-300 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
                   Last 3 Months
@@ -1943,7 +1943,7 @@ export function CreateInvoicePage() {
                   className={`px-3 py-1.5 text-sm rounded border ${
                     datePreset === 'all-time' 
                       ? 'bg-blue-50 border-blue-500 text-blue-700' 
-                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                      : 'bg-surface border-gray-300 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
                   All Time
@@ -1954,7 +1954,7 @@ export function CreateInvoicePage() {
                   className={`px-3 py-1.5 text-sm rounded border ${
                     datePreset === 'custom' 
                       ? 'bg-blue-50 border-blue-500 text-blue-700' 
-                      : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
+                      : 'bg-surface border-gray-300 text-gray-700 hover:bg-gray-50'
                   }`}
                 >
                   Custom
@@ -2061,7 +2061,7 @@ export function CreateInvoicePage() {
                     type="button"
                     onClick={() => void loadInvoiceFromVault(billingSummary.lastInvoice.id)}
                     title="Open this invoice"
-                    className={`text-left rounded bg-white border p-3 hover:border-blue-400 hover:bg-blue-50 transition-colors ${
+                    className={`text-left rounded bg-surface border p-3 hover:border-blue-400 hover:bg-blue-50 transition-colors ${
                       selectedVaultInvoiceId === billingSummary.lastInvoice.id ? 'border-blue-500 ring-1 ring-blue-500' : 'border-gray-200'
                     }`}
                   >
@@ -2074,19 +2074,19 @@ export function CreateInvoicePage() {
                       {billingSummaryScope === 'all' && billingSummary.lastInvoice.location ? ` • ${billingSummary.lastInvoice.location}` : ''}
                     </div>
                   </button>
-                  <div className="rounded bg-white border border-gray-200 p-3">
+                  <div className="rounded bg-surface border border-gray-200 p-3">
                     <div className="text-xs text-gray-500">Billed Through</div>
                     <div className="text-sm font-semibold text-gray-900">
                       {billingSummary.billedThrough ? format(parseISO(billingSummary.billedThrough), 'MM/dd/yyyy') : '—'}
                     </div>
                     <div className="text-xs text-gray-500">Latest period end date</div>
                   </div>
-                  <div className="rounded bg-white border border-gray-200 p-3">
+                  <div className="rounded bg-surface border border-gray-200 p-3">
                     <div className="text-xs text-gray-500">Paid</div>
                     <div className="text-sm font-semibold text-green-700">${formatCurrency(billingSummary.totalPaid)}</div>
                     <div className="text-xs text-gray-500">of ${formatCurrency(billingSummary.totalBilled)} billed</div>
                   </div>
-                  <div className="rounded bg-white border border-gray-200 p-3">
+                  <div className="rounded bg-surface border border-gray-200 p-3">
                     <div className="text-xs text-gray-500">Outstanding</div>
                     <div className={`text-sm font-semibold ${billingSummary.outstanding > 0 ? 'text-red-700' : 'text-gray-900'}`}>
                       ${formatCurrency(billingSummary.outstanding)}
@@ -2104,7 +2104,7 @@ export function CreateInvoicePage() {
                     ? billingSummary.openInvoices.length - 5
                     : billingSummary.count - 5;
                   const tabClass = (active: boolean) =>
-                    `px-2 py-0.5 text-xs rounded ${active ? 'bg-white border border-gray-300 text-gray-900 font-medium' : 'text-gray-500 hover:text-gray-800'}`;
+                    `px-2 py-0.5 text-xs rounded ${active ? 'bg-surface border border-gray-300 text-gray-900 font-medium' : 'text-gray-500 hover:text-gray-800'}`;
                   return (
                     <div className="mt-3">
                       <div className="flex items-center gap-1 mb-1">
@@ -2119,7 +2119,7 @@ export function CreateInvoicePage() {
                       {listInvoices.length === 0 ? (
                         <p className="text-sm text-gray-500 px-1 py-1.5">Everything is paid up.</p>
                       ) : (
-                        <ul className="divide-y divide-gray-200 rounded border border-gray-200 bg-white text-sm overflow-hidden">
+                        <ul className="divide-y divide-gray-200 rounded border border-gray-200 bg-surface text-sm overflow-hidden">
                           {listInvoices.map((inv) => {
                             const remaining = Math.max(0, (Number(inv.grand_total) || 0) - (Number(inv.amount_paid) || 0));
                             const badge = inv.payment_status === 'paid'
@@ -2299,7 +2299,7 @@ export function CreateInvoicePage() {
       </div>
 
       {(timeEntries.length > 0 || estimateProgressRows.length > 0) && (
-        <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+        <div className="bg-surface rounded-lg shadow-sm p-6 border border-gray-200">
           <div className="flex justify-between items-start mb-6">
             <div>
               <h2 className="text-xl font-semibold text-gray-900">{selectedLocation || 'Hybrid Invoice'}</h2>
@@ -2326,7 +2326,7 @@ export function CreateInvoicePage() {
           </div>
 
           {/* Invoice Settings */}
-          <div className="bg-gradient-to-br from-white to-green-50 border border-green-200 rounded-lg p-4 mb-6">
+          <div className="bg-gradient-to-br from-surface to-green-50 border border-green-200 rounded-lg p-4 mb-6">
             <h3 className="text-sm font-semibold text-gray-900 mb-3">Invoice Settings</h3>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div>
@@ -2514,7 +2514,7 @@ export function CreateInvoicePage() {
                       <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Billed Amount</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-surface divide-y divide-gray-200">
                     {locationSummary.estimateProgressRows.map((row) => (
                       <tr key={row.id} className={row.isOverBilledWarning ? 'bg-amber-50' : ''}>
                         <td className="px-4 py-3 text-sm text-gray-900">{row.item}</td>
@@ -2593,7 +2593,7 @@ export function CreateInvoicePage() {
                       <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Labor Cost</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-surface divide-y divide-gray-200">
                     {Object.entries(locationSummary.laborCosts).map(([userId, labor]) => {
                       const entry = timeEntries.find(e => e.user_id === userId);
                       const baseRate = entry?.rate ?? 0;
@@ -2655,7 +2655,7 @@ export function CreateInvoicePage() {
                       <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
+                  <tbody className="bg-surface divide-y divide-gray-200">
                     {locationSummary.standaloneExpenses.map((expense) => (
                       <tr key={expense.id}>
                         <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
@@ -2677,7 +2677,7 @@ export function CreateInvoicePage() {
       )}
 
       {timeEntries.length === 0 && estimateProgressRows.length === 0 && !isLoading && (selectedLocation || selectedEstimateId) && (
-        <div className="text-center py-12 bg-white rounded-lg border border-gray-200">
+        <div className="text-center py-12 bg-surface rounded-lg border border-gray-200">
           <p className="text-gray-500">No records found for the selected criteria.</p>
         </div>
       )}

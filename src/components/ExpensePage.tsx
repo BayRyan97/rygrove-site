@@ -497,7 +497,7 @@ export function ExpensePage() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {expenses.map((expense, index) => (
-          <div key={index} className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+          <div key={index} className="bg-surface rounded-lg shadow-sm p-6 border border-gray-200">
             <div className="flex justify-between items-start mb-4">
               <h3 className="text-lg font-medium text-gray-900">
                 Expense {index + 1}
@@ -573,7 +573,7 @@ export function ExpensePage() {
                     onClick={() => setShowLocationDropdown(index)}
                   />
                   {showLocationDropdown === index && locations.filter(loc => loc.toLowerCase().includes(expense.location.toLowerCase())).length > 0 && (
-                    <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                    <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                       {locations.filter(loc => loc.toLowerCase().includes(expense.location.toLowerCase())).map((location) => (
                         <button
                           key={location}
@@ -606,7 +606,7 @@ export function ExpensePage() {
                         newExpenses[index].planner_task_id = e.target.value || null;
                         setExpenses(newExpenses);
                       }}
-                      className="w-full pl-8 pr-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-white"
+                      className="w-full pl-8 pr-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 bg-surface"
                     >
                       <option value="">No specific task</option>
                       {tasksByLocation[expense.location].map(task => (
@@ -636,7 +636,7 @@ export function ExpensePage() {
                     required
                   />
                   {showRetailerDropdown === index && retailers.filter(r => r.name.toLowerCase().includes((expense.retailer_name || '').toLowerCase())).length > 0 && (
-                    <div className="absolute z-10 w-full mt-1 bg-white rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
+                    <div className="absolute z-10 w-full mt-1 bg-surface rounded-lg shadow-lg border border-gray-200 max-h-60 overflow-y-auto">
                       {retailers.filter(r => r.name.toLowerCase().includes((expense.retailer_name || '').toLowerCase())).map((retailer) => (
                         <button
                           key={retailer.id}

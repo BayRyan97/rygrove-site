@@ -183,7 +183,7 @@ export default function ProjectFinancials({ projectId, currentUser, canManage }:
           <div>
             <div className="flex flex-wrap gap-1.5 items-center">
               {linked.map(l => (
-                <span key={l.id} className="inline-flex items-center gap-1 bg-white border border-emerald-200 rounded-full pl-2 pr-1 py-0.5 text-[11px] text-gray-800">
+                <span key={l.id} className="inline-flex items-center gap-1 bg-surface border border-emerald-200 rounded-full pl-2 pr-1 py-0.5 text-[11px] text-gray-800">
                   <MapPin size={10} className="text-emerald-600" />
                   {l.location}
                   {canManage && <button onClick={() => removeLocation(l.id)} className="p-0.5 rounded-full hover:bg-red-100 text-gray-500 hover:text-red-600" title="Unlink job">
@@ -206,7 +206,7 @@ export default function ProjectFinancials({ projectId, currentUser, canManage }:
                 onChange={(e) => setNewLocation(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && addLocation()}
                 placeholder="Link a job / location…"
-                className="flex-1 min-w-0 px-2 py-1 border rounded text-xs focus:ring-2 focus:ring-emerald-500 bg-white"
+                className="flex-1 min-w-0 px-2 py-1 border rounded text-xs focus:ring-2 focus:ring-emerald-500 bg-surface"
               />
               <datalist id={`project-locations-${projectId}`}>
                 {availableOptions.map(l => <option key={l} value={l} />)}
@@ -245,7 +245,7 @@ export default function ProjectFinancials({ projectId, currentUser, canManage }:
                     <span>Spent {currency(spent)} of {currency(totals.budget)} budget</span>
                     <span className={budgetUsed >= 1 ? 'text-red-600 font-semibold' : ''}>{Math.round(budgetUsed * 100)}%</span>
                   </div>
-                  <div className="h-2 bg-white rounded-full overflow-hidden border border-emerald-100">
+                  <div className="h-2 bg-surface rounded-full overflow-hidden border border-emerald-100">
                     <div className={`h-full ${barColor} transition-all`} style={{ width: `${Math.min(100, budgetUsed * 100)}%` }} />
                   </div>
                 </div>
@@ -260,7 +260,7 @@ export default function ProjectFinancials({ projectId, currentUser, canManage }:
 
 function Stat({ label, value, hint, tone }: { label: string; value: string; hint?: string; tone?: string }) {
   return (
-    <div className="bg-white/80 rounded-md px-2 py-1.5 border border-emerald-100">
+    <div className="bg-surface/80 rounded-md px-2 py-1.5 border border-emerald-100">
       <div className="text-[10px] text-gray-500">{label}</div>
       <div className={`text-sm font-semibold ${tone || 'text-gray-900'}`}>{value}</div>
       {hint && <div className="text-[9px] text-gray-400 truncate">{hint}</div>}

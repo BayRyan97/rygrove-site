@@ -172,19 +172,19 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
             Why Homeowners and Property Owners Choose Rygrove
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition">
+            <div className="bg-surface rounded-lg p-6 shadow-sm hover:shadow-md transition">
               <h3 className="font-semibold text-gray-800 mb-2">One Team, Whole Project</h3>
               <p className="text-gray-600">
                 We handle rough and finish scopes so you are not juggling multiple crews for every stage.
               </p>
             </div>
-            <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition">
+            <div className="bg-surface rounded-lg p-6 shadow-sm hover:shadow-md transition">
               <h3 className="font-semibold text-gray-800 mb-2">Craftsmanship and Detail</h3>
               <p className="text-gray-600">
                 Foundations, framing, trim, molding, and paint are all completed with consistent quality standards.
               </p>
             </div>
-            <div className="bg-white rounded-lg p-6 shadow-sm hover:shadow-md transition">
+            <div className="bg-surface rounded-lg p-6 shadow-sm hover:shadow-md transition">
               <h3 className="font-semibold text-gray-800 mb-2">Trusted Since 1999</h3>
               <p className="text-gray-600">
                 Founded by your father and built on reputation, Rygrove has served clients for decades with reliable delivery.
@@ -194,7 +194,7 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
         </div>
       </section>
 
-      <section id="features" className="py-12 md:py-16 bg-white">
+      <section id="features" className="py-12 md:py-16 bg-surface">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-8">
             Our Construction Services
@@ -204,7 +204,7 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
               const Icon = service.icon;
 
               return (
-                <div key={service.title} className="bg-white rounded-lg border border-gray-200 p-8 hover:shadow-lg transition">
+                <div key={service.title} className="bg-surface rounded-lg border border-gray-200 p-8 hover:shadow-lg transition">
                   <Icon className="text-blue-600 mb-4" size={32} />
                   <h3 className="text-xl font-semibold text-gray-800 mb-3">{service.title}</h3>
                   <p className="text-gray-600 mb-4">{service.description}</p>
@@ -229,7 +229,7 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
             The Rygrove Difference
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <div className="bg-white rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
+            <div className="bg-surface rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
               <h3 className="text-xl font-semibold text-gray-800 mb-3">Family Legacy</h3>
               <p className="text-gray-600 mb-4">
                 Founded by your father in 1999, Rygrove was built on pride in workmanship, honest dealing, and projects done right.
@@ -241,7 +241,7 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
               </ul>
             </div>
 
-            <div className="bg-white rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
+            <div className="bg-surface rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
               <h3 className="text-xl font-semibold text-gray-800 mb-3">Start-to-Finish Capability</h3>
               <p className="text-gray-600 mb-4">
                 We carry projects from structural work to finish carpentry and painting under one coordinated plan.
@@ -253,7 +253,7 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
               </ul>
             </div>
 
-            <div className="bg-white rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
+            <div className="bg-surface rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
               <h3 className="text-xl font-semibold text-gray-800 mb-3">Practical Problem Solving</h3>
               <p className="text-gray-600 mb-4">
                 Every property is different. We assess what is in front of us and deliver solutions that are solid, safe, and built to last.
@@ -265,7 +265,7 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
               </ul>
             </div>
 
-            <div className="bg-white rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
+            <div className="bg-surface rounded-lg p-8 shadow-sm hover:shadow-md transition border-l-4 border-blue-600">
               <h3 className="text-xl font-semibold text-gray-800 mb-3">Trusted Trade Partners</h3>
               <p className="text-gray-600 mb-4">
                 For scopes we do not self-perform, like electrical and plumbing, we bring in qualified partners while maintaining project control.
@@ -283,12 +283,12 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
   );
 
   if (isAuthenticated) {
-    return <div className="bg-white">{coreContent}</div>;
+    return <div className="bg-surface">{coreContent}</div>;
   }
 
   return (
-    <div className="bg-white">
-      <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-200">
+    <div className="bg-surface">
+      <header className="sticky top-0 z-50 bg-surface shadow-sm border-b border-gray-200">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-blue-500 bg-clip-text text-transparent">
             RYGROVE
@@ -310,7 +310,7 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
         </div>
 
         {isMenuOpen && (
-          <nav className="md:hidden bg-white border-t border-gray-200 px-4 py-4">
+          <nav className="md:hidden bg-surface border-t border-gray-200 px-4 py-4">
             <ul className="space-y-3">
               <li>
                 <a
@@ -357,14 +357,14 @@ export function LandingPage({ isAuthenticated = false }: LandingPageProps) {
             </p>
 
             {contactFormState.succeeded ? (
-              <div className="bg-white rounded-lg p-8 shadow-xl text-center">
+              <div className="bg-surface rounded-lg p-8 shadow-xl text-center">
                 <h3 className="text-2xl font-bold text-gray-900 mb-2">Thank you!</h3>
                 <p className="text-gray-600">
                   We have received your request and will be in touch shortly.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleContactSubmit} className="bg-white rounded-lg p-8 shadow-xl">
+              <form onSubmit={handleContactSubmit} className="bg-surface rounded-lg p-8 shadow-xl">
                 <div className="mb-6">
                   <label htmlFor="contact-email" className="block text-gray-700 font-semibold mb-2">
                     Email Address
