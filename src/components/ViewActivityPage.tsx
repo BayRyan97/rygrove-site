@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { format, parseISO, differenceInMinutes, eachDayOfInterval, subDays, subMonths, startOfQuarter, subQuarters, subYears } from 'date-fns';
-import { Calendar, Search, User, MapPin, ChevronDown, ChevronRight, X, Download, Trash2, Pencil } from 'lucide-react';
+import { format, parseISO, differenceInMinutes, eachDayOfInterval, addDays, subDays, subMonths, startOfQuarter, subQuarters, subYears } from 'date-fns';
+import { Calendar, Search, User, MapPin, ChevronDown, ChevronLeft, ChevronRight, X, Download, Trash2, Pencil } from 'lucide-react';
 import { supabase, getUserRole } from '../lib/supabase';
 import { generateActivityPDF } from '../lib/pdfExport';
 import { distinctColors, generateUniqueColor } from '../lib/colorUtils';
@@ -158,6 +158,7 @@ export function ViewActivityPage() {
   const [expenseEditValues, setExpenseEditValues] = useState<{ description: string; date: string }>({ description: '', date: '' });
   const [isSavingExpense, setIsSavingExpense] = useState(false);
   const chartRef = useRef<ChartJS | null>(null);
+  const latestFetchId = useRef(0);
 
   const chartOptions = {
     responsive: true,
@@ -262,11 +263,9 @@ export function ViewActivityPage() {
       entries.forEach(entry => {
         try {
           const entryDate = entry.date;
+          // Entries from the previous range stay in state until the new ones load
+          if (!data[entryDate]) return;
           const hours = calculateDuration(entry.start_time, entry.end_time, entry.lunch_break);
-
-          if (!data[entryDate]) {
-            data[entryDate] = {};
-          }
 
           if (!data[entryDate][entry.full_name]) {
             data[entryDate][entry.full_name] = { hours: 0, locations: [], entryIds: [] };
@@ -566,6 +565,47 @@ export function ViewActivityPage() {
     setEndDate(format(today, 'yyyy-MM-dd'));
   };
 
+  const today = format(new Date(), 'yyyy-MM-dd');
+  const rangeStart = parseISO(startDate);
+  const rangeEnd = parseISO(endDate);
+  const hasValidRange = !isNaN(rangeStart.getTime()) && !isNaN(rangeEnd.getTime()) && rangeStart <= rangeEnd;
+  const canGoForward = hasValidRange && endDate < today;
+  const rangeLabel = hasValidRange
+    ? `${format(rangeStart, rangeStart.getFullYear() === rangeEnd.getFullYear() ? 'MMM d' : 'MMM d, yyyy')} – ${format(rangeEnd, 'MMM d, yyyy')}`
+    : '';
+
+  const shiftWeek = (direction: -1 | 1) => {
+    if (!hasValidRange || (direction === 1 && !canGoForward)) return;
+    setStartDate(format(addDays(rangeStart, direction * 7), 'yyyy-MM-dd'));
+    setEndDate(format(addDays(rangeEnd, direction * 7), 'yyyy-MM-dd'));
+  };
+
+  const weekNav = (
+    <div className="flex items-center justify-center gap-2">
+      <button
+        type="button"
+        onClick={() => shiftWeek(-1)}
+        disabled={!hasValidRange}
+        aria-label="Back one week"
+        className="p-3 rounded-lg text-gray-600 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed"
+      >
+        <ChevronLeft className="h-5 w-5" />
+      </button>
+      <span className="min-w-[13rem] text-center text-sm font-medium text-gray-700" aria-live="polite">
+        {rangeLabel}
+      </span>
+      <button
+        type="button"
+        onClick={() => shiftWeek(1)}
+        disabled={!canGoForward}
+        aria-label="Forward one week"
+        className="p-3 rounded-lg text-gray-600 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed"
+      >
+        <ChevronRight className="h-5 w-5" />
+      </button>
+    </div>
+  );
+
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (locationDropdownRef.current && !locationDropdownRef.current.contains(event.target as Node)) {
@@ -668,6 +708,8 @@ export function ViewActivityPage() {
       return;
     }
 
+    // Ignore slower, older responses when the range changes again mid-request
+    const fetchId = ++latestFetchId.current;
     setIsLoading(true);
     try {
       // Fetch current user role to ensure we have the latest value
@@ -850,12 +892,14 @@ export function ViewActivityPage() {
       // Combine time entries with standalone expenses
       const allEntries = [...entriesWithRate, ...pseudoEntriesFromExpenses];
 
+      if (fetchId !== latestFetchId.current) return;
       setEntries(allEntries);
     } catch (error) {
+      if (fetchId !== latestFetchId.current) return;
       console.error('Error fetching entries:', error);
       alert('Failed to fetch entries.');
     } finally {
-      setIsLoading(false);
+      if (fetchId === latestFetchId.current) setIsLoading(false);
     }
   };
 
@@ -1229,11 +1273,11 @@ export function ViewActivityPage() {
                 }}
                 className="w-full pl-10 pr-10 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 text-left bg-surface text-gray-900"
               >
-                {dateRangeOption === 'week' && 'Last Week'}
-                {dateRangeOption === 'month' && 'Last Month'}
-                {dateRangeOption === 'quarter' && 'Last Quarter'}
-                {dateRangeOption === '6months' && 'Last 6 Months'}
-                {dateRangeOption === 'year' && 'Last Year'}
+                {dateRangeOption === 'week' && (endDate === today ? 'Last Week' : rangeLabel)}
+                {dateRangeOption === 'month' && (endDate === today ? 'Last Month' : rangeLabel)}
+                {dateRangeOption === 'quarter' && (endDate === today ? 'Last Quarter' : rangeLabel)}
+                {dateRangeOption === '6months' && (endDate === today ? 'Last 6 Months' : rangeLabel)}
+                {dateRangeOption === 'year' && (endDate === today ? 'Last Year' : rangeLabel)}
                 {dateRangeOption === 'custom' && 'Custom Range'}
               </button>
               <ChevronDown
@@ -1609,6 +1653,8 @@ export function ViewActivityPage() {
                   </button>
                 </div>
               </div>
+
+              <div className="mb-4">{weekNav}</div>
 
               <div className="h-[400px]">
                 {chartType === 'bar' && chartData && (
@@ -2017,9 +2063,12 @@ export function ViewActivityPage() {
         </>
       )}
 
-      {entries.length === 0 && !isLoading && (
+      {entries.length === 0 && (
         <div className="text-center py-12 bg-surface rounded-lg border border-gray-200">
-          <p className="text-gray-500">No activities found for the selected criteria.</p>
+          <div className="mb-4">{weekNav}</div>
+          <p className="text-gray-500">
+            {isLoading ? 'Loading…' : 'No activities found for the selected criteria.'}
+          </p>
         </div>
       )}
 
